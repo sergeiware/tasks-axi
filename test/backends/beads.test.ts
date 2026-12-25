@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { BeadsStore } from "../../src/backends/beads.js";
 import { isLocked } from "../../src/backends/lock.js";
@@ -903,7 +903,7 @@ describe("beads configuration", () => {
     });
     expect(resolved.backend).toBe("beads");
     // A graph path is always resolved, defaulting beside the working root.
-    expect(resolved.beads.path).toBe("/tmp/.beads");
+    expect(resolved.beads.path).toBe(resolve("/tmp", ".beads"));
     expect(resolved.beads.binary).toBe("bd");
   });
 
